@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #fafafa;
+  --color-foreground: #121212;
+  --color-accent: #e1306c;
+  --color-accent-hover: #c13584;
+  --color-secondary: #fef1f6;
+  --color-surface: #ffffff;
+  --color-border: #eaeaea;
+  --font-sans: var(--font-noto-sans-armenian);
+}
+
+:root {
+  --background: #fafafa;
+  --foreground: #121212;
+  --instagram-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-armenian), sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Animations */
+@layer utilities {
+  .pause-animations {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
